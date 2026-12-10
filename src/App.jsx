@@ -2,7 +2,7 @@ import React, { useEffect, useRef } from "react";
 
 import { Routes, BrowserRouter, Route } from "react-router-dom";
 
-import ThankYou from "./pages/ThankYou";
+import ThankYou from "./components/pages/ThankYou";
 import Header from "./components/layouts/header/Header";
 import Footer from "./components/layouts/footer/Footer";
 
