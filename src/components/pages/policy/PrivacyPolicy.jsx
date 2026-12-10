@@ -597,10 +597,7 @@ const PrivacyPolicy = () => {
           </h2>
 
           <p className="max-w-2xl mx-auto text-sm md:text-base text-[#75685D] leading-8 mt-5">
-            Your trust and confidence mean a lot to us.
-            We are committed to respecting your privacy
-            while delivering a memorable vegetarian
-            dining experience.
+            Thank you for trusting Tanishq Indian Restaurant. We look forward to welcoming you!
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-4 mt-9">
