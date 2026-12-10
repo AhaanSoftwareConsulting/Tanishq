@@ -1,27 +1,25 @@
-
 import { Link } from "react-router-dom";
-
+import { Helmet } from "react-helmet-async";
 
 export default function ThankYou() {
   return (
     <div className="flex min-h-screen flex-col bg-[#F5EFE5]">
-
-     
+      {/* Keep this page out of search results */}
+      <Helmet>
+        <title>Thank You | Tanishq Indian Vegetarian Restaurant</title>
+        <meta name="robots" content="noindex, nofollow" />
+      </Helmet>
 
       {/* THANK YOU CONTENT */}
-      <main className="relative flex flex-1 items-center justify-center overflow-hidden px-5 py-20 sm:px-8 lg:py-24">
-
+      <main className="relative flex flex-1 items-center justify-center overflow-hidden px-5 pb-20 pt-[200px] sm:px-8 sm:pt-[220px] lg:pb-24 lg:pt-[240px]">
         {/* Background Decoration */}
         <div className="pointer-events-none absolute -right-20 -top-20 h-[300px] w-[300px] rounded-full bg-[#BD8747]/10 blur-[90px]" />
-
         <div className="pointer-events-none absolute -bottom-20 -left-20 h-[300px] w-[300px] rounded-full bg-[#BD8747]/10 blur-[90px]" />
 
         {/* Content */}
         <div className="relative mx-auto flex w-full max-w-[750px] flex-col items-center text-center">
-
           {/* Success Icon */}
           <div className="mb-8 flex h-[90px] w-[90px] items-center justify-center rounded-full border border-[#BD8747]/30 bg-white shadow-sm sm:h-[105px] sm:w-[105px]">
-
             <svg
               xmlns="http://www.w3.org/2000/svg"
               className="h-10 w-10 text-[#70451F] sm:h-12 sm:w-12"
@@ -30,13 +28,8 @@ export default function ThankYou() {
               stroke="currentColor"
               strokeWidth={1.5}
             >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M5 13l4 4L19 7"
-              />
+              <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
             </svg>
-
           </div>
 
           {/* Eyebrow */}
@@ -69,7 +62,6 @@ export default function ThankYou() {
             className="group inline-flex min-h-[58px] items-center justify-center gap-4 rounded-full bg-[#603912] px-9 py-4 font-['Work_Sans'] text-[14px] font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[#855426] hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#BD8747] focus:ring-offset-2 sm:px-11"
           >
             Back to Home
-
             <span className="text-lg transition-transform duration-300 group-hover:-translate-x-1">
               ←
             </span>
@@ -78,12 +70,8 @@ export default function ThankYou() {
           <p className="mt-7 font-['Work_Sans'] text-xs tracking-wide text-[#40372F]/55">
             We look forward to welcoming you at Tanishq.
           </p>
-
         </div>
       </main>
-
-     
-
     </div>
   );
 }

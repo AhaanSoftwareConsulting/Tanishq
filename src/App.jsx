@@ -25,6 +25,7 @@ import TermsAndConditions from "./components/pages/policy/TermsAndConditions";
 import PrivacyPolicy from "./components/pages/policy/PrivacyPolicy";
 import HoChiMinhCity from "./components/pages/landingpage/HoChiMinhCity";
 import DaNang from "./components/pages/landingpage/DaNang";
+import NotFound from "./components/pages/NotFound";
 
 function App() {
   const visitTracked = useRef(false);
@@ -78,6 +79,7 @@ function App() {
         <Route path="/ho-chi-minh-city" element={<HoChiMinhCity/>}/>
 
         <Route path="/da-nang" element={<DaNang/>}/>
+        <Route path="*" element={<NotFound />} />
 
       </Routes>
 

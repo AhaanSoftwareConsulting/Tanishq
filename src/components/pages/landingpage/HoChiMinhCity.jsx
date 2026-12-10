@@ -1,6 +1,8 @@
 
 import RestaurantGlimpse from "../home/components/RestaurantGlimpse";
 import AuthenticFlavours from "../home/components/AuthenticFlavours";
+import Seo from "../../Seo";
+import { seoRoutes } from "../../../seoRoutes";
 
 const branch = {
   name: "Ho Chi Minh City",
