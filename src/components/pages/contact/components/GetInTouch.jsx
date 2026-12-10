@@ -3,7 +3,8 @@ import { Link } from "react-router-dom";
 import { Phone, EnvelopeSimple, MapPin } from "@phosphor-icons/react";
 
 // Phone & contact numbers (without + or spaces)
-const phone = "919328695463";
+const phone = "84775019036";
+
 
 const contactCards = [
   {
@@ -55,6 +56,8 @@ const ContactCard = ({ card }) => {
       try {
         await navigator.share({
           title: "Contact Tanishq",
+          text: "Contact Tanishq for reservations and inquiries:",
+          url: `tel:+${phone}`,
           text: "Connect with Tanishq for inquiries & reservations:",
           url: `https://wa.me/${phone}`,
         });
