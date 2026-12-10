@@ -6,6 +6,8 @@ const GOOGLE_SCRIPT_URL =
   "https://script.google.com/macros/s/AKfycbyHOSjSYxraocj4Wl_RtkaotRr0cAJoXZzEg9CiDFyVuUD77SFFCANcpBs0r-r7VPfdzg/exec";
 
 const ReservationSection = () => {
+  const navigate = useNavigate();
+
   const [submitMessage, setSubmitMessage] = useState("");
   const [submitError, setSubmitError] = useState(false);
 
@@ -27,7 +29,7 @@ const ReservationSection = () => {
     setCaptchaInput("");
     setCaptchaError("");
   };
-  const navigate = useNavigate();
+
   const {
     register,
     handleSubmit,
@@ -39,6 +41,7 @@ const ReservationSection = () => {
       name: "",
       phone: "",
       date: "",
+      time: "",
       guests: "",
       branch: "",
       message: "",
@@ -83,6 +86,7 @@ const ReservationSection = () => {
       name: data.name.trim(),
       phone: data.phone.trim(),
       date: data.date,
+      time: data.time,
       guests: Number(data.guests),
       branch:
         data.branch === "ho-chi-minh" ? "Ho Chi Minh City" : "Da Nang City",
@@ -98,21 +102,27 @@ const ReservationSection = () => {
         },
         body: JSON.stringify(reservationData),
       });
-      navigate("/thank-you");
+
       /*
        * With no-cors, the response cannot be read.
        * This means the request being sent does not guarantee
        * that Google Apps Script successfully sent the email.
        */
-      // setSubmitMessage(
-      //   "Your reservation request has been submitted. Our team will contact you to confirm your reservation.",
-      // );
+
+      // Conversion tracking: GTM listens for this event
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: "table_booking_submit",
+        branch: reservationData.branch,
+        guests: reservationData.guests,
+      });
 
       reset();
-      // Reset CAPTCHA after submission
       setCaptchaInput("");
       setCaptchaCode(generateCaptcha());
       setCaptchaError("");
+
+      navigate("/thank-you");
     } catch (error) {
       console.error("Reservation submission error:", error);
 
@@ -137,9 +147,15 @@ const ReservationSection = () => {
       className="w-full bg-[#F5EFE5] px-4 py-[60px] sm:px-6 sm:py-[70px] lg:px-8 lg:py-[78px]"
     >
       <div className="mx-auto w-full max-w-[1400px]">
-        <h2 className="mb-[34px] text-center font-['Fraunces'] text-[34px] font-normal leading-[1.2] text-[#70451F] sm:mb-[42px] sm:text-[42px] md:text-[48px] lg:mb-[52px] lg:text-[60px]">
-          Reserve Your Table
+        <h2 className="mb-4 text-center font-['Fraunces'] text-[30px] font-normal leading-[1.2] text-[#70451F] sm:text-[38px] md:text-[44px] lg:text-[54px]">
+          Reserve Your Table at Our Pure Veg Indian Restaurant
         </h2>
+
+        <p className="mx-auto mb-[34px] max-w-[720px] text-center font-['Work_Sans'] text-[16px] leading-[1.6] text-[#40372F] sm:mb-[42px] lg:mb-[52px]">
+          Book a table at Tanishq in Ho Chi Minh City (District 1) or Da Nang.
+          100% pure vegetarian, Jain-friendly food with no onion and no garlic
+          on request.
+        </p>
 
         {/* Reservation Form Container */}
         <div className="mx-auto max-w-[900px] min-w-0 rounded-[16px] bg-white p-5 shadow-sm sm:p-7 lg:p-[32px] xl:p-[36px]">
@@ -172,8 +188,7 @@ const ReservationSection = () => {
                       message: "Name must contain at least 2 characters.",
                     },
                   })}
-                  className={`${inputClass} ${errors.name ? "border-red-500" : ""
-                    }`}
+                  className={`${inputClass} ${errors.name ? "border-red-500" : ""}`}
                 />
 
                 {errors.name && (
@@ -186,13 +201,13 @@ const ReservationSection = () => {
               {/* Phone Number */}
               <div className="min-w-0">
                 <label htmlFor="reservation-phone" className={labelClass}>
-                  Your Phone Number
+                  Your Phone / WhatsApp Number
                 </label>
 
                 <input
                   id="reservation-phone"
                   type="tel"
-                  placeholder="Enter your phone number"
+                  placeholder="Enter your phone or WhatsApp number"
                   autoComplete="tel"
                   aria-invalid={Boolean(errors.phone)}
                   {...register("phone", {
@@ -202,12 +217,11 @@ const ReservationSection = () => {
                       message: "Please enter a valid phone number.",
                     },
                     onChange: (e) => {
-                      // অক্ষর টাইপ করলে তা তৎক্ষণাৎ মুছে শুধুমাত্র সংখ্যা (0-9) রাখবে
+                      // Keep digits only (0-9)
                       e.target.value = e.target.value.replace(/[^0-9]/g, "");
                     },
                   })}
-                  className={`${inputClass} ${errors.phone ? "border-red-500" : ""
-                    }`}
+                  className={`${inputClass} ${errors.phone ? "border-red-500" : ""}`}
                 />
 
                 {errors.phone && (
@@ -234,13 +248,35 @@ const ReservationSection = () => {
                       value >= minDate ||
                       "Please select today or a future date.",
                   })}
-                  className={`${inputClass} [color-scheme:light] ${errors.date ? "border-red-500" : ""
-                    }`}
+                  className={`${inputClass} [color-scheme:light] ${errors.date ? "border-red-500" : ""}`}
                 />
 
                 {errors.date && (
                   <p className={errorClass} role="alert">
                     {errors.date.message}
+                  </p>
+                )}
+              </div>
+
+              {/* Reservation Time */}
+              <div className="min-w-0">
+                <label htmlFor="reservation-time" className={labelClass}>
+                  Time
+                </label>
+
+                <input
+                  id="reservation-time"
+                  type="time"
+                  aria-invalid={Boolean(errors.time)}
+                  {...register("time", {
+                    required: "Please select a reservation time.",
+                  })}
+                  className={`${inputClass} [color-scheme:light] ${errors.time ? "border-red-500" : ""}`}
+                />
+
+                {errors.time && (
+                  <p className={errorClass} role="alert">
+                    {errors.time.message}
                   </p>
                 )}
               </div>
@@ -266,8 +302,7 @@ const ReservationSection = () => {
                       (Number.isInteger(value) && value >= 1 && value <= 50) ||
                       "Enter a whole number between 1 and 50.",
                   })}
-                  className={`${inputClass} ${errors.guests ? "border-red-500" : ""
-                    }`}
+                  className={`${inputClass} ${errors.guests ? "border-red-500" : ""}`}
                 />
 
                 {errors.guests && (
@@ -278,7 +313,7 @@ const ReservationSection = () => {
               </div>
 
               {/* Select Branch */}
-              <div className="min-w-0 sm:col-span-2">
+              <div className="min-w-0">
                 <label htmlFor="reservation-branch" className={labelClass}>
                   Select Branch
                 </label>
@@ -292,8 +327,7 @@ const ReservationSection = () => {
                       ["ho-chi-minh", "da-nang"].includes(value) ||
                       "Please select a valid restaurant branch.",
                   })}
-                  className={`${inputClass} cursor-pointer [color-scheme:light] ${errors.branch ? "border-red-500" : ""
-                    }`}
+                  className={`${inputClass} cursor-pointer [color-scheme:light] ${errors.branch ? "border-red-500" : ""}`}
                 >
                   <option value="">Choose a branch</option>
                   <option value="ho-chi-minh">Ho Chi Minh City</option>
@@ -316,7 +350,7 @@ const ReservationSection = () => {
 
               <textarea
                 id="reservation-message"
-                placeholder="Tell us something"
+                placeholder="Tell us something (e.g. Jain food, no onion no garlic)"
                 aria-invalid={Boolean(errors.message)}
                 {...register("message", {
                   maxLength: {
@@ -324,8 +358,7 @@ const ReservationSection = () => {
                     message: "Message cannot exceed 1000 characters.",
                   },
                 })}
-                className={`min-h-[200px] w-full flex-1 resize-y rounded-[12px] border border-transparent bg-[#F5EFE5] px-[22px] py-[20px] font-['Work_Sans'] text-[16px] leading-[1.6] text-[#40372F] outline-none transition-colors duration-300 placeholder:text-[#A69E93] focus:border-[#BD8747] focus:bg-white sm:min-h-[240px] lg:min-h-[280px] ${errors.message ? "border-red-500" : ""
-                  }`}
+                className={`min-h-[200px] w-full flex-1 resize-y rounded-[12px] border border-transparent bg-[#F5EFE5] px-[22px] py-[20px] font-['Work_Sans'] text-[16px] leading-[1.6] text-[#40372F] outline-none transition-colors duration-300 placeholder:text-[#A69E93] focus:border-[#BD8747] focus:bg-white sm:min-h-[240px] lg:min-h-[280px] ${errors.message ? "border-red-500" : ""}`}
               />
 
               {errors.message && (
@@ -337,16 +370,11 @@ const ReservationSection = () => {
 
             {/* CAPTCHA */}
             <div className="mt-[30px]">
-              <label
-                htmlFor="captcha-input"
-                className={labelClass}
-              >
+              <label htmlFor="captcha-input" className={labelClass}>
                 Security Verification <span className="text-red-500">*</span>
               </label>
 
-              {/* CAPTCHA Display and Refresh */}
               <div className="mb-3 flex items-center gap-3">
-
                 {/* CAPTCHA Code */}
                 <div
                   className="flex h-[56px] min-w-0 flex-1 items-center justify-center gap-1 overflow-hidden rounded-[16px] bg-black px-3 text-xl font-bold tracking-[0.25em] text-white select-none"
@@ -355,11 +383,7 @@ const ReservationSection = () => {
                   {captchaCode.split("").map((char, index) => (
                     <span
                       key={index}
-                      className={
-                        index % 2 === 0
-                          ? "rotate-[-5deg]"
-                          : "rotate-[5deg]"
-                      }
+                      className={index % 2 === 0 ? "rotate-[-5deg]" : "rotate-[5deg]"}
                     >
                       {char}
                     </span>
@@ -387,7 +411,6 @@ const ReservationSection = () => {
                       d="M4 4v5h5M20 20v-5h-5M5.5 9A7 7 0 0118 6l2 3M18.5 15A7 7 0 016 18l-2-3"
                     />
                   </svg>
-
                   Refresh
                 </button>
               </div>
@@ -405,21 +428,13 @@ const ReservationSection = () => {
                 autoComplete="off"
                 spellCheck="false"
                 maxLength={6}
-                className={`${inputClass} ${captchaError ? "border-red-500" : ""
-                  }`}
+                className={`${inputClass} ${captchaError ? "border-red-500" : ""}`}
                 aria-invalid={Boolean(captchaError)}
-                aria-describedby={
-                  captchaError ? "captcha-error" : undefined
-                }
+                aria-describedby={captchaError ? "captcha-error" : undefined}
               />
 
-              {/* CAPTCHA Error */}
               {captchaError && (
-                <p
-                  id="captcha-error"
-                  className={errorClass}
-                  role="alert"
-                >
+                <p id="captcha-error" className={errorClass} role="alert">
                   {captchaError}
                 </p>
               )}
@@ -436,13 +451,14 @@ const ReservationSection = () => {
               </button>
             </div>
 
-            {/* Submission Message */}
+            {/* Error Message */}
             {submitMessage && (
               <p
                 role="status"
                 aria-live="polite"
-                className={`mt-4 font-['Work_Sans'] text-[14px] leading-relaxed ${submitError ? "text-red-600" : "text-[#70451F]"
-                  }`}
+                className={`mt-4 font-['Work_Sans'] text-[14px] leading-relaxed ${
+                  submitError ? "text-red-600" : "text-[#70451F]"
+                }`}
               >
                 {submitMessage}
               </p>

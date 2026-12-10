@@ -1,10 +1,4 @@
-import React from "react";
-import { Helmet } from "react-helmet-async";
 
-// Import your existing Home Page components
-// Update these paths according to your actual project structure.
-// import MenuSection from "../components/home/MenuSection";
-// import GallerySection from "../components/home/GallerySection";
 import RestaurantGlimpse from "../home/components/RestaurantGlimpse";
 import AuthenticFlavours from "../home/components/AuthenticFlavours";
 
@@ -104,30 +98,8 @@ export default function HoChiMinhCity() {
     <>
       {/* SEO META TAGS */}
 
-      <Helmet>
 
-        <title>
-          Pure Veg Indian Restaurant in Ho Chi Minh City | Tanishq
-        </title>
-
-        <meta
-          name="description"
-          content="Visit Tanishq, a 100% pure vegetarian and Jain-friendly Indian restaurant in District 1, Ho Chi Minh City. Enjoy authentic North Indian, South Indian cuisine and traditional Indian thalis."
-        />
-
-        <meta
-          name="keywords"
-          content="Pure Veg Indian Restaurant Ho Chi Minh City, Jain Food Ho Chi Minh City, Vegetarian Restaurant District 1, North Indian Restaurant Vietnam, South Indian Restaurant Ho Chi Minh City"
-        />
-
-        <link
-          rel="canonical"
-          href="https://tanishqindianrestaurant.com/ho-chi-minhcity/"
-        />
-
-      </Helmet>
-
-
+<Seo path="/ho-chi-minh-city/" {...seoRoutes["/ho-chi-minh-city/"]} />
       <main className="overflow-hidden bg-[#faf7f0] text-[#422b1b]">
 
 

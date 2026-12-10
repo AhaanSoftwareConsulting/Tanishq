@@ -1,14 +1,12 @@
 
 import { Link } from "react-router-dom";
-import Header from "../layouts/header/Header";
-import Footer from "../layouts/footer/Footer";
+
 
 export default function ThankYou() {
   return (
     <div className="flex min-h-screen flex-col bg-[#F5EFE5]">
 
-      {/* HEADER */}
-      <Header />
+     
 
       {/* THANK YOU CONTENT */}
       <main className="relative flex flex-1 items-center justify-center overflow-hidden px-5 py-20 sm:px-8 lg:py-24">
@@ -84,8 +82,7 @@ export default function ThankYou() {
         </div>
       </main>
 
-      {/* FOOTER */}
-      <Footer />
+     
 
     </div>
   );

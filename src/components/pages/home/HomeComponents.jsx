@@ -9,10 +9,12 @@ import AuthenticFlavours from "./components/AuthenticFlavours";
 import RestaurantGlimpse from "./components/RestaurantGlimpse";
 import OurStorySection from "./components/OurStorySection";
 import NewOpening from "./components/NewOpening";
-
+import { seoRoutes } from "../../../seoRoutes";
+import Seo from "../../Seo";
 const HomeComponents = () => {
   return ( 
     <main>
+      <Seo path="/" {...seoRoutes["/"]} />
       <HeroBanner />
       <WelcomeSection />
       <OurStorySection />
