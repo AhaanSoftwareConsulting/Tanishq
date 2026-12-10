@@ -1,7 +1,7 @@
 
 import { Link } from "react-router-dom";
-import Header from "../components/Header";
-import Footer from "../components/Footer";
+import Header from "../layouts/header/Header";
+import Footer from "../layouts/header/Footer";
 
 export default function ThankYou() {
   return (
