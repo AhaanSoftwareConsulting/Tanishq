@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from "react";
 
 import { Routes, BrowserRouter, Route } from "react-router-dom";
 
+import ThankYou from "./pages/ThankYou";
 import Header from "./components/layouts/header/Header";
 import Footer from "./components/layouts/footer/Footer";
 
@@ -69,6 +70,8 @@ function App() {
         <Route path="/contact" element={<ContactComponents />} />
 
         <Route path="/terms-and-conditions" element={<TermsAndConditions />}/>
+
+        <Route path="/thank-you" element={<ThankYou />} />
 
         <Route path="/privacy-policy" element={<PrivacyPolicy />}/>
 
