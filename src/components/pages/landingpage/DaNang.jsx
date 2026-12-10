@@ -1,5 +1,3 @@
-import React from "react";
-import { Helmet } from "react-helmet-async";
 
 import RestaurantGlimpse from "../home/components/RestaurantGlimpse";
 import AuthenticFlavours from "../home/components/AuthenticFlavours";
@@ -100,30 +98,9 @@ export default function DaNang() {
           SEO META TAGS
       ===================================== */}
 
-      <Helmet>
+    
 
-        <title>
-          Pure Veg Indian Restaurant in Da Nang Vietnam | Tanishq
-        </title>
-
-        <meta
-          name="description"
-          content="Visit Tanishq, a 100% pure vegetarian and Jain-friendly Indian restaurant in Da Nang, Vietnam. Enjoy authentic North Indian, South Indian cuisine and traditional Indian flavours."
-        />
-
-        <meta
-          name="keywords"
-          content="Pure Veg Indian Restaurant Da Nang, Jain Food Da Nang, Vegetarian Restaurant Da Nang Vietnam, North Indian Restaurant Da Nang, South Indian Restaurant Vietnam, Indian Food Da Nang"
-        />
-
-        <link
-          rel="canonical"
-          href="https://tanishqindianrestaurant.com/da-nang/"
-        />
-
-      </Helmet>
-
-
+<Seo path="/da-nang/" {...seoRoutes["/da-nang/"]} />
       <main className="overflow-hidden bg-[#faf7f0] text-[#422b1b]">
 
 
