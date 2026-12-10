@@ -23,6 +23,8 @@ import WhatsAppButton from "./components/layouts/whatsapp/WhatsAppButton";
 import { trackWebsiteVisit } from "./api/wordpressApi";
 import TermsAndConditions from "./components/pages/policy/TermsAndConditions";
 import PrivacyPolicy from "./components/pages/policy/PrivacyPolicy";
+import HoChiMinhCity from "./components/pages/landingpage/HoChiMinhCity";
+import DaNang from "./components/pages/landingpage/DaNang";
 
 function App() {
   const visitTracked = useRef(false);
@@ -72,6 +74,10 @@ function App() {
         <Route path="/thank-you" element={<ThankYou />} />
 
         <Route path="/privacy-policy" element={<PrivacyPolicy />}/>
+
+        <Route path="/ho-chi-minh-city" element={<HoChiMinhCity/>}/>
+
+        <Route path="/da-nang" element={<DaNang/>}/>
 
       </Routes>
 
