@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
+import { useNavigate } from "react-router-dom";
 
 const GOOGLE_SCRIPT_URL =
   "https://script.google.com/macros/s/AKfycbyHOSjSYxraocj4Wl_RtkaotRr0cAJoXZzEg9CiDFyVuUD77SFFCANcpBs0r-r7VPfdzg/exec";
@@ -26,7 +27,7 @@ const ReservationSection = () => {
     setCaptchaInput("");
     setCaptchaError("");
   };
-
+  const navigate = useNavigate();
   const {
     register,
     handleSubmit,
@@ -97,15 +98,15 @@ const ReservationSection = () => {
         },
         body: JSON.stringify(reservationData),
       });
-
+      navigate("/thank-you");
       /*
        * With no-cors, the response cannot be read.
        * This means the request being sent does not guarantee
        * that Google Apps Script successfully sent the email.
        */
-      setSubmitMessage(
-        "Your reservation request has been submitted. Our team will contact you to confirm your reservation.",
-      );
+      // setSubmitMessage(
+      //   "Your reservation request has been submitted. Our team will contact you to confirm your reservation.",
+      // );
 
       reset();
       // Reset CAPTCHA after submission
